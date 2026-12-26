@@ -25,7 +25,8 @@ Elah is an early-stage company. Node is in development and has not shipped; no p
 
 - [Home](https://elah.one/): what Node is, the Meet Samantha film, and "A day with Node".
 - [Node](https://elah.one/node): what Samantha does, what works today versus what's in development, and an FAQ.
-- [Business](https://elah.one/business): private on-site AI pilots for teams.
+- [Progress](https://elah.one/progress): what works today, what is still in development, and what is not known yet.
+- [Pilots](https://elah.one/pilots): private on-site AI pilots for business teams.
 - [Company](https://elah.one/company): why Elah exists, its silicon research, status, and contact for investors, press and partners.
 - [Careers](https://elah.one/careers): Elah is hiring a founding System Architecture Engineer (photonics, neuromorphic computing, AI/ML). Remote, US company, founding equity. Includes an optional hiring side quest.
 - [Puzzle, level 2](https://elah.one/quest): "The Meter", an interactive puzzle.

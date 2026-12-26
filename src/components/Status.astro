@@ -1,5 +1,5 @@
 ---
-// Update monthly. Keep every line true.
+// Update monthly, with the "Updated" lines on the home, Node and Progress pages. Keep every line true.
 const items = [
   ['Interface prototype', 'Working', 'on'],
   ['Hardware prototype', 'In progress', 'wip'],
@@ -8,7 +8,6 @@ const items = [
   ['Ship date', 'Not announced', 'next'],
 ];
 ---
-<div class="status" role="list" aria-label="Project status, November 2026">
-  {items.map(([k, v, s]) => <div role="listitem"><span>{k}</span><b><i class={`st-dot st-${s}`} aria-hidden="true"></i>{v}</b></div>)}
-</div>
-<p class="fine" style="margin-top:12px">Updated November 2026.</p>
+<ul class="states">
+  {items.map(([k, v, s]) => <li><span>{k}</span><b><svg viewBox="0 0 20 20" aria-hidden="true">{s === 'on' ? <><circle class="full" cx="10" cy="10" r="8"/><path class="tick" d="M6 10.4l2.8 2.8L14.2 7.6"/></> : <><circle class="ring" cx="10" cy="10" r="7.5"/>{s === 'wip' && <path class="half" d="M10 2.5a7.5 7.5 0 0 1 0 15z"/>}</>}</svg>{v}</b></li>)}
+</ul>

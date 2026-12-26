@@ -1,0 +1,22 @@
+---
+// One field, then one optional question. The words in the second step change in forms.js when messages go by WhatsApp.
+interface Props { id: string; source: string; cta?: string; kind?: string; }
+const { id, source, cta = 'Get early access', kind = 'early-access' } = Astro.props;
+const roles = [['buyer', 'Someone who wants one'], ['business', 'A business'], ['investor', 'An investor or press'], ['builder', 'A builder']];
+---
+<form class="join" data-source={source} data-kind={kind} novalidate>
+  <div class="ask1">
+    <label for={`em-${id}`}>Your email</label>
+    <div class="line"><input id={`em-${id}`} name="email" type="email" required autocomplete="email" inputmode="email" enterkeyhint="go" placeholder="name@example.com" aria-describedby={`er-${id} hi-${id}`}><button class="btn" type="submit">{cta}</button><p class="err" id={`er-${id}`}></p></div>
+    <p class="tiny" id={`hi-${id}`}>We’ll only email you about Elah. <a href="/privacy">Privacy</a></p>
+  </div>
+  <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="joined" tabindex="-1" hidden>
+    <p class="on"><i></i><span data-title>You’re on the list.</span></p>
+    <p class="hint" data-how>We’ll write to you before anyone else.</p>
+    <fieldset><legend>What best describes you? Skip it if you like.</legend><div>{roles.map(([v, l]) => <label><input type="radio" name="role" value={v}><span>{l}</span></label>)}</div></fieldset>
+    <div class="f"><label for={`no-${id}`}>What would you hand her first? <span class="tiny">Optional</span></label><input id={`no-${id}`} name="note" type="text" maxlength="300"></div>
+    <div class="acts2"><button class="btn" type="button" data-finish>Send</button><button class="textbtn" type="button" data-skip>Skip</button></div>
+    <p class="msg" role="status" aria-live="polite"></p>
+  </div>
+</form>

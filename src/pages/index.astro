@@ -1,13 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Hero from '../components/Hero.astro';
-import FilmFrame from '../components/FilmFrame.astro';
-import Day from '../components/Day.astro';
-import Capture from '../components/Capture.astro';
+import Join from '../components/Join.astro';
 import Status from '../components/Status.astro';
-const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+import { facts, moments } from '../data/drawn.js';
 ---
-<Layout title="Elah: intelligence you can hold" description="Node is a personal AI that lives on your desk. No usage limits. No meter. Everything it learns about you stays with you. Watch the film and get early access." path="/" og="home" current="home">
+<Layout title="Elah: intelligence you can hold" description="Node is a personal AI that lives on your desk. No usage limits. No meter. Everything it learns about you stays with you. Watch the film and get early access." path="/" og="home" current="home" scripts={['home']}>
   <script is:inline slot="head">
     // Old single-page links (elah.one/#node etc.) go to the new pages.
     (function () {
@@ -15,95 +12,60 @@ const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 
       if (m[location.hash]) location.replace(m[location.hash]);
     })();
   </script>
+<section class="hero wrap" aria-labelledby="h1">
+  <div class="orbspot" id="orbspot" role="img" aria-label="A dark red polished stone turning slowly, with points of light around it. Drag to turn it"></div>
+  <div class="hero-text">
+    <h1 id="h1">Intelligence you can hold.</h1>
+    <p class="lede">A personal AI that lives on your desk. No usage limits. No meter. Yours.</p>
+    <Join id="hero" source="home-hero" />
+    <button class="ghost" type="button" data-film><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Watch the film, 0:57</button>
+    <p class="tiny mark">The stone is our mark, not the device.</p>
+  </div>
+</section>
 
-  <Hero />
+<section class="now wrap" id="now" aria-labelledby="now-h">
+  <div class="paper leafy">
+    <div class="now-head"><h2 id="now-h">Where we are</h2><p class="tiny">Updated November 2026</p><a class="link" href="/progress">See all progress</a></div>
+    <Status />
+  </div>
+</section>
 
-  <section class="sec" style="border-top:0" aria-labelledby="film-h">
-    <div class="wrap">
-      <div class="head-2">
-        <h2 class="h-l" id="film-h" data-reveal>Meet Samantha.</h2>
-        <p class="lede">The AI that lives inside Node. See her at work in under a minute.</p>
-      </div>
-      <FilmFrame from="home-section" />
-    </div>
-  </section>
+<section class="film" id="film" aria-labelledby="film-h">
+  <div class="wrap head"><h2 id="film-h">Meet Samantha.</h2><div><p class="lede">The AI that lives inside Node. See her at work in under a minute.</p><p class="tiny">Concept film. Interface prototype with scripted responses.</p></div></div>
+  <div class="screen" id="screen">
+    <video id="loop" muted loop playsinline preload="none" poster="/film/samantha-loop-poster.jpg" aria-hidden="true" tabindex="-1"></video>
+    <video id="movie" playsinline preload="none" controls hidden aria-label="Meet Samantha, a 57 second concept film"><track kind="captions" src="/film/meet-samantha.vtt" srclang="en" label="English"></video>
+    <button class="playbig" type="button" data-film><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Watch the film, 0:57</button>
+  </div>
+</section>
 
-  <section class="sec" aria-labelledby="promise-h">
-    <div class="wrap">
-      <div class="head-2">
-        <h2 class="h-l" id="promise-h" data-reveal>Yours. Not rented.</h2>
-        <p class="lede">Most AI lives in someone else's building and charges you by the word. Node lives with you.</p>
-      </div>
-      <div class="promises">
-        <article class="promise">
-          <div class="viz" data-meter aria-hidden="true">
-            <span class="meter-lbl">Words metered</span>
-            <span class="meter-num">1,208,940</span>
-            <span class="meter-stamp"><span class="dot"></span>Meter off</span>
-          </div>
-          <h3>No meter.</h3>
-          <p>No usage limits, no credits, no "try again in 3 hours". Use it all day.</p>
-        </article>
-        <article class="promise">
-          <div class="viz" data-chips aria-hidden="true">
-            <div class="chips">
-              <span class="chip c1">Works best before noon</span>
-              <span class="chip c2"><span class="t">Prefers long reports</span><i>edited</i></span>
-              <span class="chip c3">Old project: Atlas <span class="cursor-x">×</span></span>
-            </div>
-          </div>
-          <h3>Yours to see and change.</h3>
-          <p>Everything Samantha knows about you is on one screen. Edit it, delete it, or take it with you.</p>
-        </article>
-        <article class="promise">
-          <div class="viz" aria-hidden="true"><canvas class="room"></canvas></div>
-          <h3>Private by default.</h3>
-          <p>Your conversations, files and memories stay on the device in your room. Going online is your choice.</p>
-        </article>
-      </div>
-    </div>
-  </section>
+<section class="promises wrap" id="promises" aria-labelledby="pro-h">
+  <h2 id="pro-h">Yours. Not rented.</h2>
+  <div class="three">
+    <article><div class="viz" id="meter"><p class="tiny">Words metered</p><p class="num" id="meternum"><span>1,208,940</span></p><button class="toggle" type="button" id="meterbtn" aria-pressed="true"><i></i><span>Meter off</span></button></div><h3>No meter.</h3><p>No usage limits, no credits, no “try again in 3 hours”. Use it all day.</p></article>
+    <article><div class="viz" id="facts"><ul id="factlist" set:html={facts} /><button class="undo" type="button" id="undo" hidden>Undo</button></div><h3>Yours to see and change.</h3><p>Everything Samantha knows about you is on one screen. Edit it, delete it, or take it with you.</p></article>
+    <article><div class="viz" id="room"><svg viewBox="39 4 330 192" role="img" aria-label="A room seen from above, with sound rings that stop at its walls"><defs><clipPath id="walls"><rect x="41" y="13" width="254" height="173"/></clipPath></defs><g clip-path="url(#walls)" class="rings"><circle cx="168" cy="112" r="30"/><circle cx="168" cy="112" r="58"/><circle cx="168" cy="112" r="88"/><circle cx="168" cy="112" r="120"/></g><rect class="wall" x="40" y="12" width="256" height="175"/><path class="desk" d="M112 126H224M122 126v60M214 126v60"/><circle class="node" cx="168" cy="115" r="9"/></svg></div><h3>Private by default.</h3><p>Your conversations, files and memories are designed to stay on the device in your room. Going online is your choice.</p></article>
+  </div>
+</section>
 
-  <Day />
+<section class="day wrap" id="day" aria-labelledby="day-h">
+  <div class="head"><h2 id="day-h">A day with Node.</h2><div><p class="lede">Moments where cloud AI hits a wall, and Node keeps going.</p><p class="tiny white">Scenes show what Node is being built to do.</p></div></div>
+  <div class="moments" id="moments" set:html={moments} />
+</section>
 
-  <section class="sec" aria-labelledby="who-h">
-    <div class="wrap">
-      <div class="head-2">
-        <h2 class="h-l" id="who-h" data-reveal>Built for how you work.</h2>
-        <p class="lede">Whether it's for you, your team, or your portfolio.</p>
-      </div>
-      <div class="who">
-        <a class="door" href="/node">
-          <div><small>For you</small><h3>Your own AI, at home.</h3><p>Plans, drafts, images, code and memory, without a meter.</p></div>
-          <span class="go">Meet Node <Fragment set:html={arrow} /></span>
-        </a>
-        <a class="door" href="/business">
-          <div><small>For your business</small><h3>AI for the work you can't upload.</h3><p>Private, on-site pilots for teams with sensitive data.</p></div>
-          <span class="go">Talk about a pilot <Fragment set:html={arrow} /></span>
-        </a>
-        <a class="door" href="/company">
-          <div><small>For investors and press</small><h3>Why we're building this.</h3><p>The problem, our approach, our own silicon, and where we are.</p></div>
-          <span class="go">About Elah <Fragment set:html={arrow} /></span>
-        </a>
-      </div>
-    </div>
-  </section>
+<section class="doors wrap" aria-labelledby="who-h">
+  <h2 id="who-h">Who it’s for.</h2>
+  <div class="pair">
+    <a class="door" href="/node"><span class="tiny">For you</span><b>Your own AI, at home.</b><span>Plans, drafts, images, code and memory, without a meter.</span><em>Meet Node <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></a>
+    <a class="door" href="/pilots"><span class="tiny">For your business</span><b>AI for the work you can’t upload.</b><span>Private, on-site pilots for teams with sensitive data.</span><em>Talk about a pilot <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></a>
+    <a class="door wide" href="/company"><span class="tiny">For investors and press</span><b>Why we’re building this.</b><span>The problem, our own silicon, and where we are.</span><em>About Elah <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></a>
+  </div>
+</section>
 
-  <section class="sec" aria-labelledby="status-h">
-    <div class="wrap">
-      <div class="head-2">
-        <h2 class="h-m" id="status-h" data-reveal>Where we are.</h2>
-        <p class="body">We'd rather tell you exactly where things stand than promise a date we can't keep.</p>
-      </div>
-      <Status />
-    </div>
-  </section>
-
-  <section class="sec closing" aria-labelledby="close-h">
-    <div class="wrap">
-      <h2 id="close-h" data-reveal>Be first to hold one.</h2>
-      <p class="lede">The first Nodes go to a small group. Leave your email and you'll hear from us before anyone else.</p>
-      <div style="margin-top:32px"><Capture id="close" source="home-closing" /></div>
-    </div>
-  </section>
+<section class="last wrap" id="join" aria-labelledby="join-h">
+  <div class="stonespot" id="stonespot" aria-hidden="true"></div>
+  <h2 id="join-h">Be first to hold one.</h2>
+  <p class="lede">The first Nodes go to a small group.</p>
+  <Join id="close" source="home-closing" />
+</section>
 </Layout>

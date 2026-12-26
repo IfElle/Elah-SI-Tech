@@ -2,7 +2,6 @@
 import '../styles/site.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import FilmModal from '../components/FilmModal.astro';
 
 interface Props {
   title: string;
@@ -12,10 +11,14 @@ interface Props {
   ogAlt?: string;
   current?: string;
   schema?: object;
+  scripts?: string[];
+  cinema?: boolean;
+  lost?: boolean;
 }
-const { title, description, path, og = 'home', ogAlt = 'Elah. Intelligence you can hold.', current = '', schema } = Astro.props;
+const { title, description, path, og = 'home', ogAlt = 'Elah. Intelligence you can hold.', current = '', schema, scripts = [], cinema = false, lost = false } = Astro.props;
 const url = new URL(path, 'https://elah.one').href;
 const ogUrl = `https://elah.one/og/${og}.png`;
+const files = ['field', 'site', 'motion', ...scripts, ...(cinema ? ['cinema'] : [])];
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -24,7 +27,7 @@ const ogUrl = `https://elah.one/og/${og}.png`;
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content={description}>
-<link rel="canonical" href={url}>
+{lost ? <meta name="robots" content="noindex"> : <link rel="canonical" href={url}>}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Elah">
 <meta property="og:url" content={url}>
@@ -45,25 +48,28 @@ const ogUrl = `https://elah.one/og/${og}.png`;
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
-<script is:inline>document.documentElement.classList.add('js');</script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,500;12..96,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script is:inline>
+// Motion is on unless the visitor asked for less. If the motion script never arrives, everything simply shows.
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { document.documentElement.classList.add("motion"); setTimeout(() => { if (!window.MOTION) document.documentElement.classList.remove("motion"); }, 3500); }
+</script>
 <script is:inline>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script is:inline defer src="/_vercel/insights/script.js"></script>
-{schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+{schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />}
 <slot name="head" />
 </head>
-<body>
-<a class="sr-only" href="#main">Skip to content</a>
+<body data-view={current}>
+<a class="skip" href="#main">Skip to content</a>
 <Header current={current} />
-<main id="main">
+<main id="main" class={current === 'home' ? undefined : 'pg'} tabindex="-1">
   <slot />
 </main>
+{cinema && <div class="cinema" id="cinema" role="dialog" aria-modal="true" aria-label="Meet Samantha, the film" hidden><video id="film2" playsinline controls preload="none" poster="/film/samantha-poster.jpg"><track kind="captions" src="/film/meet-samantha.vtt" srclang="en" label="English"></video><p class="tiny">Concept film. Interface prototype with scripted responses.</p><button type="button" class="ghost" id="cinema-x">Close the film</button></div>}
 <Footer />
-<FilmModal />
+<p class="toast" id="toast" role="status"></p>
+{files.map(f => <script is:inline src={`/js/${f}.js`} />)}
 <script>
   import '../scripts/forms.js';
-  import '../scripts/motion.js';
-  import '../scripts/film.js';
 </script>
 </body>
 </html>

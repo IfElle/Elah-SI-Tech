@@ -262,6 +262,7 @@ main>.hero+.now{margin-top:20px}
 .promises h2{margin-bottom:44px}
 .three{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}
 .viz{min-height:220px}
+.three article{align-content:start}
 .moments{display:block}
 .tabs{position:relative;display:grid;grid-template-columns:repeat(3,300px);border-bottom:1.5px solid var(--line)}
 .tabs button{display:grid;gap:4px;min-height:74px;padding:0 0 18px;border:0;background:none;color:var(--ash);font:inherit;text-align:left;cursor:pointer}

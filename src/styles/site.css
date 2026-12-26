@@ -657,7 +657,7 @@ html:not(.motion) .again{display:none}
 .form small{color:var(--ash);font-weight:400;font-size:14px}
 .form :is(input:not([type=radio],[type=checkbox]),textarea,select){width:100%;min-height:58px;padding:15px 18px;border:1px solid #3A3A3A;border-radius:18px;background:#121212;color:#fff;font:400 17px/1.45 var(--b);-webkit-appearance:none;appearance:none;transition:border-color .2s,box-shadow .25s,background .2s}
 .form textarea{display:block;min-height:116px;resize:vertical}
-.form select{padding-right:46px;background:#121212 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7l5 5 5-5'/%3E%3C/svg%3E") calc(100% - 18px) 50%/18px no-repeat;cursor:pointer}
+.form select[name]{padding-right:46px;background:#121212 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7l5 5 5-5'/%3E%3C/svg%3E") calc(100% - 18px) 50%/18px no-repeat;cursor:pointer}
 .form ::placeholder{color:#8C8C8C;opacity:1}
 .form :is(input,textarea,select):hover{border-color:#8A8A8A}
 .form :is(input,textarea,select):focus-visible{outline:0;border-color:#fff;background-color:#0A0A0A;box-shadow:0 0 0 1px #fff,0 0 0 6px rgb(215 38 30/.35)}

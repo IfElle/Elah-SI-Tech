@@ -78,5 +78,3 @@ const top_ = () => root.classList.toggle('scrolled', scrollY > 24); addEventList
 
 return { on, phone, when, once, ripple, shake, gather, meter, moment, lights, hero, end, light, around, putStone, clamp, mix, soft, F, stones };
 })();
-/* Temporary: /#frames shows how the scenes are running, in the page title */
-if (location.hash === '#frames') { let n = 0, er = ''; const tick = () => { n++; requestAnimationFrame(tick); }; requestAnimationFrame(tick); addEventListener('error', e => { er = e.message; }); const t0 = performance.now(); setInterval(() => { document.title = [Math.round((performance.now() - t0) / 100) / 10 + 's', n + 'f', document.visibilityState, ...MOTION.lights.map(l => `${l.box.id} live ${l.live} birth ${l.birth.toFixed(2)} u ${l.u.toFixed(2)} ${l.W}x${l.H}`), er].join(' | '); }, 500); }
